@@ -4,7 +4,7 @@ const SENSITIVITY = 0.003
 var speed
 const WALK_SPEED = 6.0
 const SPRINT_SPEED = 10.0
-const JUMP_VELOCITY = 12
+const JUMP_VELOCITY = 15
 var gravity = 25.0
 var head_position = Vector3.ZERO
 var moving = false
@@ -61,6 +61,11 @@ func _physics_process(delta: float) -> void:
 		else:
 			jump_buffer_active = true
 			$JumpBufferTimer.start()
+	# Variable jump height
+	elif velocity.y > 0.0:
+		if Input.is_action_just_released("jump"):
+			velocity.y *= 0.6
+		
 		
 	# Handle sprint.
 	if Input.is_action_pressed("sprint"):
