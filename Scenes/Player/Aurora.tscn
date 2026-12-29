@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnh2atcr2mn0n"]
+
+[ext_resource type="Script" uid="uid://b8mri8oy5sf67" path="res://Scripts/Player/Player.gd" id="1_ql2tv"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_gv5m4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f3sb7"]
+
+[node name="Aurora" type="CharacterBody3D" unique_id=1476496864]
+script = ExtResource("1_ql2tv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=798135260]
+mesh = SubResource("CapsuleMesh_gv5m4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1316694267]
+shape = SubResource("CapsuleShape3D_f3sb7")
+
+[node name="Head" type="Node3D" parent="." unique_id=725942095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60046935, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=219316]
