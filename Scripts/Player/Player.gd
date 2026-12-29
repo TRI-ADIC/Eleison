@@ -9,6 +9,7 @@ var gravity = 25.0
 var head_position = Vector3.ZERO
 var moving = false
 var is_in_air = false
+var coyote_time_active = true
 
 #Head bob variables
 const BOB_FREQUENCY = 1.0
@@ -43,9 +44,14 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y -= gravity * delta
+		if %CoyoteTimer.is_stopped():
+			%CoyoteTimer.start()
+	else:
+		coyote_time_active = true
+		%CoyoteTimer.stop()
 
-	# Handle jump.
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	# Handle jump with coyote time.
+	if Input.is_action_just_pressed("jump") and coyote_time_active:
 		velocity.y = JUMP_VELOCITY
 		
 	# Handle sprint.
@@ -102,3 +108,7 @@ func _physics_process(delta: float) -> void:
 #	else:
 #		last_bob_direction = 0
 #		last_bob_position_x = head_position.x
+
+
+func _on_coyote_timer_timeout() -> void:
+	coyote_time_active = false
