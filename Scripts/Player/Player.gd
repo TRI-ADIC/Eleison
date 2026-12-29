@@ -2,17 +2,17 @@ extends CharacterBody3D
 
 const SENSITIVITY = 0.003
 var speed
-const WALK_SPEED = 5.0
-const SPRINT_SPEED = 8.0
+const WALK_SPEED = 6.0
+const SPRINT_SPEED = 10.0
 const JUMP_VELOCITY = 12
-var gravity = 45.0
+var gravity = 25.0
 var head_position = Vector3.ZERO
 var moving = false
 var is_in_air = false
 
 #Head bob variables
-const BOB_FREQUENCY = 1.5
-const BOB_AMPLITUDE = 0.08
+const BOB_FREQUENCY = 1.0
+const BOB_AMPLITUDE = 0.12
 var headbob_time = 0.0
 var last_bob_position_x = 0.0 # Track previous horizontal headbob position
 var last_bob_direction = 0 # Track the previous movement direction. -1 = left, 1 = right
@@ -38,12 +38,6 @@ func _headbob(time) -> Vector3:
 	head_position.y = sin(time * BOB_FREQUENCY) * BOB_AMPLITUDE
 	head_position.x = cos(time * BOB_FREQUENCY / 2) * BOB_AMPLITUDE
 	return head_position
-	
-func _fov_change(delta: float) -> float:
-	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
-	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
-	camera.fov = lerp(camera.fov, target_fov, delta * 8.0)
-	return camera.fov
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
