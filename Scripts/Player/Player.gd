@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 	# play_footsteps()
 	
 	#FOV change
-	var velocity_clamped = clamp(velocity.length(), 0.5, SPRINT_SPEED * 2)
+	var velocity_clamped = clamp(velocity.length(), 5.0, SPRINT_SPEED * 2)
 	var target_fov = BASE_FOV + FOV_CHANGE * velocity_clamped
 	camera.fov = lerp(camera.fov, target_fov, delta * 2.0)
 
